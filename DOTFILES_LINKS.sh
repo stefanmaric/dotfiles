@@ -20,6 +20,7 @@ declare -A DOTFILES_LINKS=(
   [fish/functions/git_is_repo.fish]="$HOME/.config/fish/functions/git_is_repo.fish"
   [fish/functions/git_repository_root.fish]="$HOME/.config/fish/functions/git_repository_root.fish"
   [fish/functions/humantime.fish]="$HOME/.config/fish/functions/humantime.fish"
+  [fish/functions/skills.fish]="$HOME/.config/fish/functions/skills.fish"
   [fish/functions/take.fish]="$HOME/.config/fish/functions/take.fish"
   [fish/functions/treediff.fish]="$HOME/.config/fish/functions/treediff.fish"
   [ghostty/config.ghostty]="$HOME/.config/ghostty/config.ghostty"

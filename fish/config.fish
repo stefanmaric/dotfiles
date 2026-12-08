@@ -3,6 +3,8 @@ fzf --fish | source
 zoxide init fish | source
 starship init fish | source
 
+set -gx BAT_THEME ansi
+
 # pnpm
 set -gx PNPM_HOME "$HOME/.local/share/pnpm"
 fish_add_path --path "$PNPM_HOME/bin"

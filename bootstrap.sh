@@ -89,6 +89,7 @@ setup_ubuntu() {
     gcc
     gh
     git
+    git-delta
     git-extras
     gitk
     gnupg-agent

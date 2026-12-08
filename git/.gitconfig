@@ -1,11 +1,29 @@
 [core]
 	editor = nano --tabstospaces --autoindent --const --tabsize=2 --fill=70
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+[merge]
+	conflictStyle = zdiff3
+[diff]
+	algorithm = histogram
+	colorMoved = plain
+	mnemonicPrefix = true
+[column]
+	ui = auto
+[branch]
+	sort = -committerdate
+[tag]
+	sort = -version:refname
 [user]
 	email = me@stefanmaric.com
 	name = Stefan Maric
 	signingkey = ~/.ssh/id_rsa.pub
 [push]
 	default = simple
+	autoSetupRemote = true
 [color]
 	branch = auto
 	diff = auto
@@ -49,6 +67,7 @@
 	insteadOf = ssh://git@bitbucket.org/
 [pull]
 	ff = only
+	rebase = false
 [init]
 	defaultBranch = main
 [credential "https://github.com"]
@@ -59,5 +78,7 @@
 	format = ssh
 [commit]
 	gpgsign = true
+	verbose = true
 [rerere]
 	enabled = true
+	autoupdate = true

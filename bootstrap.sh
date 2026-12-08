@@ -247,6 +247,10 @@ setup_omarchy() {
     omarchy install editor zed
   fi
 
+  systemctl --user enable gcr-ssh-agent.socket
+  mkdir -p "$HOME/.config/uwsm/env.d"
+  echo 'export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"' > "$HOME/.config/uwsm/env.d/20-ssh-agent"
+
   sudo usermod -s "$(command -v fish)" "$USER"
 }
 

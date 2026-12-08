@@ -205,6 +205,51 @@ setup_fedora() {
   curl -f https://zed.dev/install.sh | sh
 }
 
+setup_omarchy() {
+  PACMAN_PACKAGES=(
+    7zip
+    atuin
+    automake
+    binutils
+    bison
+    bleachbit
+    curl
+    dbeaver
+    easyeffects
+    fish
+    fragments
+    gcc
+    gimp
+    git-delta
+    gitg
+    gparted
+    htop
+    inkscape
+    make
+    podman-compose
+    powertop
+    syncthing
+    tk
+    tree
+    vlc
+  )
+
+  omarchy pkg add "${PACMAN_PACKAGES[@]}"
+
+  omarchy-pkg-add-curated github-cli
+
+  omarchy install terminal ghostty
+
+  if omarchy pkg missing visual-studio-code-bin; then
+    omarchy install editor vscode
+  fi
+  if omarchy pkg missing zed; then
+    omarchy install editor zed
+  fi
+
+  sudo usermod -s "$(command -v fish)" "$USER"
+}
+
 setup_macos() {
   touch "$HOME/.bash_profile"
 
@@ -289,6 +334,9 @@ init() {
       ;;
     fedora)
       setup_fedora
+      ;;
+    omarchy)
+      setup_omarchy
       ;;
     esac
   fi
